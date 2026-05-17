@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>即時文字雲</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="control-panel" aria-labelledby="app-title">
+        <div>
+          <p class="eyebrow">Firebase Firestore 即時同步</p>
+          <h1 id="app-title">即時文字雲</h1>
+          <p class="lead">
+            輸入一個關鍵字後送出，所有開啟頁面的人會同步看到文字雲更新。
+          </p>
+        </div>
+
+        <form id="word-form" class="word-form" autocomplete="off">
+          <label for="word-input">輸入關鍵字</label>
+          <div class="input-row">
+            <input
+              id="word-input"
+              name="word"
+              type="text"
+              maxlength="24"
+              placeholder="例如：防爆、通風、SDS"
+              required
+            />
+            <button type="submit">送出</button>
+          </div>
+          <p id="status" class="status" role="status">正在連線到 Firebase...</p>
+        </form>
+
+        <div class="stats-grid" aria-label="文字雲統計">
+          <div>
+            <span id="word-count">0</span>
+            <small>個關鍵字</small>
+          </div>
+          <div>
+            <span id="total-count">0</span>
+            <small>次提交</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="cloud-panel" aria-labelledby="cloud-title">
+        <div class="cloud-header">
+          <h2 id="cloud-title">現場回應</h2>
+          <button id="refresh-button" type="button">重新整理</button>
+        </div>
+        <div id="word-cloud" class="word-cloud" aria-live="polite">
+          <p class="empty-state">尚未收到關鍵字</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
